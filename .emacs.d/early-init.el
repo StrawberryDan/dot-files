@@ -15,3 +15,4 @@
 
 ;; Inhibit the starup screen
 (setq inhibit-startup-screen t)
+
