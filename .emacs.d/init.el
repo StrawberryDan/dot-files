@@ -507,7 +507,10 @@
   :demand t
   :bind
   ( :map my/find-map
-    ("l" . consult-line) ))
+    ("b" . consult-buffer)
+    ("B" . consult-project-buffer)
+    ("l" . consult-line)
+    ("L" . consult-line-multi)))
 
 
 (use-package consult-imenu
