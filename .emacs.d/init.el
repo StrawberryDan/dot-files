@@ -717,6 +717,9 @@
   (when (eq system-type 'darwin)
     (my/eat-compile-terminfo)
     (setq eat-term-terminfo-directory my/eat-terminfo-directory))
+  :bind
+  ( :map eat-mode-map
+    ("C-S-L" . eat-reset))
   :hook
   ((eat-mode . my/eat-mode-hook)))
 
