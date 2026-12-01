@@ -49,7 +49,8 @@
     :name "Mark Map"
     :prefix t
     :doc "Mark Commands"
-    "b" #'mark-whole-buffer)
+    "b" #'mark-whole-buffer
+    "f" #'mark-defun)
   (keymap-global-set "C-c m" my/mark-map)
   (defvar-keymap my/window-resize-keymap
     :name "Window Resize Map"
