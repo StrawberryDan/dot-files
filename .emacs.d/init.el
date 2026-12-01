@@ -410,6 +410,36 @@
   (winner-mode 1))
 
 
+(use-package gumshoe
+  :ensure t
+  :demand t
+  :config
+  (setopt gumshoe-backlog-type 'tree)
+  (setopt gumshoe-footprint-radius 40)
+  (setopt gumshoe-follow-distance 30)
+  (setopt gumshoe-footprint-strategy 'cover-old)
+  (setopt gumshoe-context-prefer-same-window t)
+  (global-gumshoe-mode +1)
+
+  ;; Disable the message function when calling gumshoe--init-backtracking
+  ;;
+  ;; init-backtracking is very slow, as some debug printing is left in.
+  ;; In this block, we temporarily replace the message function with the
+  ;; ignore function whilst init-backtracking runs.
+  (advice-add 'gumshoe--init-backtracking :around
+              (lambda (orig &rest args)
+                (cl-letf (((symbol-function 'message) #'ignore))
+                  (apply orig args))))
+
+  :bind
+  ("C-c x" . gumshoe-win-backtrack)
+  ("C-c X" . gumshoe-backtrack)
+  ("C-c C-x" . gumshoe-buf-backtrack)
+  ( :map gumshoe-backtracking-mode-map
+    ("<left>"  . gumshoe-backtracking-back)
+    ("<right>" . gumshoe-backtracking-forward)))
+
+
 (use-package avy
   :ensure t
   :demand t
