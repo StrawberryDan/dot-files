@@ -197,7 +197,7 @@
         compilation-skip-threshold 2)
 
   ;; Set repeat mode timeout
-  (setq repeat-exit-timeout 1.5)
+  (setq repeat-exit-timeout 10)
   ;; Set repeat mode exit get
   (setq repeat-exit-key "<RET>")
 
