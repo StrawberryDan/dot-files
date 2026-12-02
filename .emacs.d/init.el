@@ -426,7 +426,7 @@
   (setopt gumshoe-backlog-type 'tree)
   (setopt gumshoe-footprint-radius 40)
   (setopt gumshoe-follow-distance 30)
-  (setopt gumshoe-footprint-strategy 'cover-old)
+  (setopt gumshoe-footprint-strategy 'delete-overlapping)
   (setopt gumshoe-context-prefer-same-window t)
   (global-gumshoe-mode +1)
 
@@ -463,6 +463,9 @@
     (add-to-list 'pulsar-pulse-functions 'avy-goto-word-1)
     (add-to-list 'pulsar-pulse-functions 'avy-goto-line)
     (add-to-list 'pulsar-pulse-functions 'avy-goto-char-timer))
+  (with-eval-after-load 'gumshoe
+    (add-to-list 'pulsar-pulse-functions 'gumshoe-backtracking-back)
+    (add-to-list 'pulsar-pulse-functions 'gumshoe-backtracking-forward))
   :bind
   ( :map my/goto-map
     ("g" . avy-goto-char-timer)
