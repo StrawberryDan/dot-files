@@ -35,16 +35,22 @@
     :prefix t
     :doc "Code Commands")
   (keymap-global-set "C-c c" my/code-map)
+  (keymap-global-set "<f8> c" my/code-map)
+
   (defvar-keymap my/find-map
     :name "Find Map"
     :prefix t
     :doc "Find Commands")
   (keymap-global-set "C-c f" my/find-map)
+  (keymap-global-set "<f8> f" my/find-map)
+
   (defvar-keymap my/goto-map
     :name "Goto Map"
     :prefix t
     :doc "Find Commands")
   (keymap-global-set "C-c g" my/goto-map)
+  (keymap-global-set "<f8> g" my/goto-map)
+
   (defvar-keymap my/mark-map
     :name "Mark Map"
     :prefix t
@@ -52,6 +58,8 @@
     "b" #'mark-whole-buffer
     "f" #'mark-defun)
   (keymap-global-set "C-c m" my/mark-map)
+  (keymap-global-set "<f8> m" my/mark-map)
+
   (defvar-keymap my/window-resize-keymap
     :name "Window Resize Map"
     :prefix t
@@ -84,6 +92,7 @@
     "t" #'tab-window-detach
     "r" (lambda () (interactive) (set-transient-map my/window-resize-keymap t nil "Window Resize Map" 2.0)))
   (keymap-global-set "C-c w" my/window-map)
+  (keymap-global-set "<f8> w" my/window-map)
 
   :init
   ;; Put F9 to C-c for additional invoke.
