@@ -581,7 +581,8 @@
   :demand t
   :config
   (pulsar-global-mode +1)
-  :hook (focus-in . pulsar-pulse-line))
+  :hook (focus-in . pulsar-pulse-line)
+  :bind ("<f5>" . pulsar-pulse-line))
 
 
 (use-package darcula-theme
