@@ -1,1 +1,6 @@
-local.el
+/local.el
+/custom.el
+/eln-cache
+/elpa
+/history
+/tramp
