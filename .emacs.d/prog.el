@@ -108,7 +108,8 @@
   (eglot-managed-mode . my/eglot-managed-mode-hook)
   :bind
   ( :map my/code-map
-    ("a" . eglot-code-actions)
+    ("a" . refactor)
+    ("R" . refactor)
     ("r" . eglot-rename)
     ("c" . (lambda () (interactive) (eglot-show-call-hierarchy 'base)))
     ("C" . (lambda () (interactive) (eglot-show-call-hierarchy 'incoming)))
