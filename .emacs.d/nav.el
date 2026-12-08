@@ -170,3 +170,16 @@
   :bind
   ( :map my/goto-map
     ("o" . ff-find-other-file)))
+
+
+(use-package breadcrumb
+  :ensure t
+  :demand t
+  :config
+  (breadcrumb-mode +1)
+  (breadcrumb-opinionated-mode +1))
+
+
+(use-package citre
+  :ensure t
+  :demand t)
