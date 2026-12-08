@@ -128,3 +128,8 @@
     :repeat-map my/mark-map-repeat
     ("e" . expreg-expand)
     ("E" . expreg-contract) ))
+
+
+(use-package cov
+  :ensure t
+  :demand t)
