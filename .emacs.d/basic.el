@@ -42,6 +42,8 @@
 (setq repeat-exit-timeout 10)
 ;; Set repeat mode exit get
 (setq repeat-exit-key "<RET>")
+;; Set undo limit higher (Good for vundo)
+(setq undo-limit (* 512 1024 1024))
 
 
 ;;==========================================================
