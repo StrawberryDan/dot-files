@@ -187,4 +187,10 @@
 
 (use-package citre
   :ensure t
-  :demand t)
+  :demand t
+  :bind
+  ( :map my/code-map
+    ("p" . citre-peek)
+    ("P" . citre-ace-peek)
+    ("C-p" . citre-peek-reference)
+    ("C-P" . citre-ace-peek-reference)))
