@@ -5,7 +5,7 @@
 
 ;; Restore the gc threshold to a sensible value after starup finishes
 (defun my/restore-gc-threshold ()
-  (setq gc-cons-threshold (* 128 1024 1024)))
+  (setq gc-cons-threshold (* 16 1024 1024)))
 (add-hook 'emacs-startup-hook #'my/restore-gc-threshold)
 
 ;; Disable graphical window decorations
