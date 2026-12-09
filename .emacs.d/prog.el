@@ -108,7 +108,7 @@
   (eglot-managed-mode . my/eglot-managed-mode-hook)
   :bind
   ( :map my/code-map
-    ("a" . refactor)
+    ("a" . refactor) ;; Remains from when this was eglot-code-actions not refactor
     ("R" . refactor)
     ("r" . eglot-rename)
     ("c" . (lambda () (interactive) (eglot-show-call-hierarchy 'base)))
