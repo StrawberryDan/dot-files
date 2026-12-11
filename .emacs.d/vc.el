@@ -53,6 +53,72 @@
                           '(ediff-odd-diff-C  ((t . (:background "#1b1b1e"))))))
 
 
+(defvar my/ediff-color-A "#FF0000")
+(defvar my/ediff-color-B "#FFFF00")
+(defvar my/ediff-color-C "#00FF00")
+
+(defvar my/ediff-blend-fine    0.80)
+(defvar my/ediff-blend-current 0.80)
+(defvar my/ediff-blend-even    0.40)
+(defvar my/ediff-blend-odd     0.40)
+
+(defun my/ediff-diff-face-shift-blend (face)
+  (pcase (symbol-name face)
+    ((pred (string-prefix-p "ediff-fine"))    0.20)
+    ((pred (string-prefix-p "ediff-current")) 0.00)
+    ((pred (string-prefix-p "ediff-even"))    0.50)
+    ((pred (string-prefix-p "ediff-odd"))     0.50)))
+
+(defun my/ediff-diff-face-shift-color (face)
+  (pcase (symbol-name face)
+    ((pred (string-prefix-p "ediff-fine"))    "#000000")
+    ((pred (string-prefix-p "ediff-current")) nil)
+    ((pred (string-prefix-p "ediff-even"))    "#FFFFFF")
+    ((pred (string-prefix-p "ediff-odd"))     "#888888")))
+
+(defun my/ediff-diff-face-target-color (face)
+  (pcase (symbol-name face)
+    ((pred (string-suffix-p "-A")) my/ediff-color-A)
+    ((pred (string-suffix-p "-B")) my/ediff-color-B)
+    ((pred (string-suffix-p "-C")) my/ediff-color-C)))
+
+(defun my/ediff-diff-face-blend-factor (face)
+  (pcase (symbol-name face)
+    ((pred (string-prefix-p "ediff-fine"))    my/ediff-blend-fine)
+    ((pred (string-prefix-p "ediff-current")) my/ediff-blend-current)
+    ((pred (string-prefix-p "ediff-even"))    my/ediff-blend-even)
+    ((pred (string-prefix-p "ediff-odd"))     my/ediff-blend-odd)))
+
+(defun my/set-ediff-diff-face (face)
+  (let* ((target-color (my/ediff-diff-face-target-color face))
+         (shift-color  (my/ediff-diff-face-shift-color face))
+         (blend-factor (my/ediff-diff-face-blend-factor face))
+         (bg (my/blend-colors (face-background 'default) (my/blend-colors target-color (or shift-color target-color) (my/ediff-diff-face-shift-blend face)) blend-factor))
+         (fg (readable-foreground-color bg)))
+    (custom-theme-set-faces 'user
+                            `(,face ((t . (:foreground ,fg :background ,bg :inherit default)))))))
+
+(defun my/correct-ediff-face-colors (&rest _ignore)
+  (interactive)
+  (let* ((fg (face-foreground 'default))
+         (bg (face-background 'default)))
+    (my/set-ediff-diff-face 'ediff-fine-diff-A)
+    (my/set-ediff-diff-face 'ediff-fine-diff-B)
+    (my/set-ediff-diff-face 'ediff-fine-diff-C)
+    (my/set-ediff-diff-face 'ediff-current-diff-A)
+    (my/set-ediff-diff-face 'ediff-current-diff-B)
+    (my/set-ediff-diff-face 'ediff-current-diff-C)
+    (my/set-ediff-diff-face 'ediff-even-diff-A)
+    (my/set-ediff-diff-face 'ediff-even-diff-B)
+    (my/set-ediff-diff-face 'ediff-even-diff-C)
+    (my/set-ediff-diff-face 'ediff-odd-diff-A)
+    (my/set-ediff-diff-face 'ediff-odd-diff-B)
+    (my/set-ediff-diff-face 'ediff-odd-diff-C)))
+
+(add-hook 'enable-theme-functions  #'my/correct-ediff-face-colors)
+(add-hook 'disable-theme-functions #'my/correct-ediff-face-colors)
+
+
 (use-package diff-hl
   :ensure t
   :demand t

@@ -1,13 +1,7 @@
 ;; -*- lexical-binding: t; -*-
 
+(require 'my-color)
 
-(defun my/blend-colors (c1 c2 a)
-  (let* ((hsl1 (apply #'color-rgb-to-hsl (color-name-to-rgb c1)))
-         (hsl2 (apply #'color-rgb-to-hsl (color-name-to-rgb c2)))
-         (blended (cl-mapcar (lambda (x y) (+ (* x (- 1.0 a))
-                                              (* y a)))
-                             hsl1 hsl2)))
-    (apply #'color-rgb-to-hex (append (apply #'color-hsl-to-rgb blended) '(2)))))
 
 (defcustom my/whitespace-color-blending 0.66
   "Blending factor with which to blend \

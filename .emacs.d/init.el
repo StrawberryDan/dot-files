@@ -1,6 +1,10 @@
 ;; -*- lexical-binding: t; -*-
 
 
+;; Add lisp folder to load path
+(add-to-list 'load-path (locate-user-emacs-file "lisp"))
+
+
 ;;==========================================================
 ;; Setup package library
 ;;==========================================================
