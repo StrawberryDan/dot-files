@@ -42,6 +42,7 @@
   :prefix t
   :doc "Mark Commands"
   "b" #'mark-whole-buffer
+  "s" #'mark-sexp
   "f" #'mark-defun)
 (keymap-global-set "C-c m" my/mark-map)
 (keymap-global-set "<f8> m" my/mark-map)
