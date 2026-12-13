@@ -8,7 +8,7 @@
   :ensure t
   :demand t
   :config
-  (setq completion-styles '(orderless)
+  (setq completion-styles '(orderless basic)
         completion-category-defaults nil))
 
 

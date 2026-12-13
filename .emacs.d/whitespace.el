@@ -34,5 +34,4 @@ applied to whitespace faces")
   :init
   ;; Whitespace styling
   (setq whitespace-line-column 80
-        whitespace-style '(face trailing tabs spaces lines-char
-                           newline space-mark tab-mark newline-mark)))
+        whitespace-style '(face trailing tabs tab-mark)))

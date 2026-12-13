@@ -42,7 +42,7 @@
                                      my/eat-terminfo-directory source))
           (message "eat: failed to compile terminfo from %s" source)))))
   :config
-  (setq eat-term-scrollback-size (* 32 1024 1024))
+  (setq eat-term-scrollback-size (* 2 1024 1024))
   (when (eq system-type 'darwin)
     (my/eat-compile-terminfo)
     (setq eat-term-terminfo-directory my/eat-terminfo-directory))

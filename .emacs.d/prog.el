@@ -13,7 +13,7 @@
   ;; Display line numbers
   (display-line-numbers-mode +1)
   ;; Enable auto pairing
-  (electric-pair-mode +1)
+  (electric-pair-local-mode +1)
   ;; Enable whitespace mode
   (whitespace-mode +1))
 (add-hook 'prog-mode-hook #'my/prog-mode-hook)
@@ -71,6 +71,8 @@
   :ensure nil
   :demand t
   :config
+  (setq eglot-events-buffer-config '(:size 0 :format full))
+  (setq read-processs-output-max (* 4 1024 1024))
   ;; Setup language servers explicitly
   (setq eglot-server-programs '(((c-mode c++-mode c-ts-mode c++-ts-mode) .
                                  ("clangd"

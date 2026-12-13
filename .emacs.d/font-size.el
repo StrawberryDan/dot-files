@@ -17,12 +17,17 @@
 (defvar my/font-size-adjust 0.0 "Offset applies to font size")
 
 (defun my/frame-monitor-text-height (&optional frame)
-  (let* ((dpi (my/frame-monitor-dpi frame))
+  (let* ((frame (or frame (selected-frame)))
+         (dpi (my/frame-monitor-dpi frame))
          (base (+ 80 my/font-size-adjust)))
     (round (* base (/ dpi (float (my/monitor-font-res frame)))))))
 
 (defun my/adjust-text-size-for-monitor (&optional frame)
-  (set-face-attribute 'default (selected-frame) :height (my/frame-monitor-text-height)))
+  (let* ((frame (or frame (selected-frame)))
+         (h (my/frame-monitor-text-height frame)))
+    (unless (eql (frame-parameter frame 'my/text-height) h)
+      (set-frame-parameter frame 'my/text-height h)
+      (set-face-attribute 'default (selected-frame) :height (my/frame-monitor-text-height)))))
 
 ;; Set font from list of prefered fonts.
 (if-let* ((font-list (list (font-spec :family "Iosevka Term"

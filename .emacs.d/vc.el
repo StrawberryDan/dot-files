@@ -6,7 +6,7 @@
   :demand t
   :config
   (setq magit-display-buffer-function 'display-buffer)
-  (setq magit-diff-refine-hunk 'all
+  (setq magit-diff-refine-hunk 't
         magit-diff-refine-ignore-whitespace t)
   (add-to-list 'display-buffer-alist
                '((derived-mode . magit-status-mode)
@@ -123,6 +123,8 @@
   :ensure t
   :demand t
   :config
+  (setq diff-hl-update-async t
+        diff-hl-flydiff-delay 1.0)
   (global-diff-hl-mode +1)
   (diff-hl-flydiff-mode +1)
   (with-eval-after-load 'magit

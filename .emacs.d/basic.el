@@ -8,6 +8,8 @@
 (setq ring-bell-function 'ignore)
 ;; Always preserve scroll screen position
 (setq-default scroll-preserve-screen-position t)
+;; Faster scrolling
+(setq fast-but-imprecise-scrolling t)
 ;; No silly tab sizes
 (setq-default tab-width 4)
 ;; I don't like tabs
@@ -43,7 +45,10 @@
 ;; Set repeat mode exit get
 (setq repeat-exit-key "<RET>")
 ;; Set undo limit higher (Good for vundo)
-(setq undo-limit (* 512 1024 1024))
+(setq undo-limit (* 64 1024 1024)
+      undo-strong-limit (* 96 1024 1024)
+      undo-outer-limit (* 512 1024 1024))
+
 
 
 ;;==========================================================
