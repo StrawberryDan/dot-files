@@ -27,7 +27,7 @@
          (h (my/frame-monitor-text-height frame)))
     (unless (eql (frame-parameter frame 'my/text-height) h)
       (set-frame-parameter frame 'my/text-height h)
-      (set-face-attribute 'default (selected-frame) :height (my/frame-monitor-text-height)))))
+      (set-face-attribute 'default frame :height (my/frame-monitor-text-height)))))
 
 ;; Set font from list of prefered fonts.
 (if-let* ((font-list (list (font-spec :family "Iosevka Term"
