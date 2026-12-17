@@ -19,18 +19,31 @@
 (add-hook 'prog-mode-hook #'my/prog-mode-hook)
 
 
+(defun my/treesit-matcher-parameter-declaration (node parent bol)
+  (and (equal (treesit-node-type node) "parameter_declaration")
+       (treesit-parent-until node
+                             (lambda (node) (or (equal (treesit-node-type node) "function_definition")
+                                                (equal (treesit-node-type node) "function_declaration"))))))
+
+(defun my/treesit-anchor-parameter-declaration (node parent bol)
+  (treesit-node-start (my/treesit-matcher-parameter-declaration node parent bol)))
+
 (defun my/treesit-c++-indent-override-rules ()
   (setopt treesit-simple-indent-override-rules
-          '((cpp
+          '((c
+             (my/treesit-matcher-parameter-declaration my/treesit-anchor-parameter-declaration c-ts-indent-offset))
+            (cpp
              ((n-p-gp "declaration_list" "namespace_definition" nil) parent 0)
              ((n-p-gp "}" "declaration_list" "namespace_definition") parent 0)
              ((n-p-gp nil "declaration_list" "namespace_definition") grand-parent c-ts-indent-offset)
 
+             (my/treesit-matcher-parameter-declaration my/treesit-anchor-parameter-declaration c-ts-indent-offset)
+
              ((n-p-gp "field_declaration_list" nil nil) parent 0)
-             ((n-p-gp "access_specifier" "field_declaration_list" nil) parent 0)
+             ((n-p-gp "access_specifier" "field_declaration_list" "class_specifier") grand-parent 0)
              ((n-p-gp "}" "field_declaration_list" nil) parent 0)
              ((n-p-gp nil "field_declaration_list" nil) grand-parent c-ts-indent-offset)
-             ((n-p-gp nil "field_declaration_list" nil) grand-parent 0) ))))
+             ((n-p-gp nil "field_declaration_list" nil) grand-parent 0)))))
 
 (use-package treesit
   :ensure nil
