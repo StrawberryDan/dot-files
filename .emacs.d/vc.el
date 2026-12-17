@@ -6,7 +6,7 @@
   :demand t
   :config
   (setq magit-display-buffer-function 'display-buffer)
-  (setq magit-diff-refine-hunk 't
+  (setq magit-diff-refine-hunk 'all
         magit-diff-refine-ignore-whitespace t)
   (add-to-list 'display-buffer-alist
                '((derived-mode . magit-status-mode)
