@@ -85,7 +85,7 @@
   :demand t
   :config
   (setq eglot-events-buffer-config '(:size 0 :format full))
-  (setq read-processs-output-max (* 4 1024 1024))
+  (setq read-process-output-max (* 4 1024 1024))
   ;; Setup language servers explicitly
   (setq eglot-server-programs '(((c-mode c++-mode c-ts-mode c++-ts-mode) .
                                  ("clangd"
