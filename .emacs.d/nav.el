@@ -144,14 +144,12 @@
   :bind
   ( :map my/mark-map
     ("n" . mc/mark-next-like-this)
-    ("N" . mc/unmark-next-like-this)
-    ("C-n" . mc/mark-next-word-like-this)
-    ("M-n" . mc/mark-next-symbol-like-this)
+    ("C-n" . mc/mark-next-like-this-word)
+    ("M-n" . mc/mark-next-like-this-symbol)
     :repeat-map my/mark-map-repeat
     ("n" . mc/mark-next-like-this)
-    ("N" . mc/unmark-next-like-this)
-    ("C-n" . mc/mark-next-word-like-this)
-    ("M-n" . mc/mark-next-symbol-like-this)))
+    ("C-n" . mc/mark-next-like-this-word)
+    ("M-n" . mc/mark-next-like-this-symbol)))
 
 
 (use-package vundo
