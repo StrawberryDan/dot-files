@@ -120,7 +120,7 @@
 
 (add-hook 'enable-theme-functions  #'my/correct-ediff-face-colors)
 (add-hook 'disable-theme-functions #'my/correct-ediff-face-colors)
-(my/correct-ediff-face-colors)
+(add-hook 'ediff-mode-hook #'my/correct-whitespace-colors)
 
 
 (use-package diff-hl
