@@ -1,6 +1,9 @@
 ;; -*- lexical-binding: t; -*-
 
 
+(require 'my-color)
+
+
 (use-package magit
   :ensure t
   :demand t
